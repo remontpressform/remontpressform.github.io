@@ -75,6 +75,7 @@ body::before{
 }
 
 .wrap{position:relative; z-index:1; max-width:var(--max); margin:0 auto; padding:0 var(--pad)}
+[hidden]{display:none !important}
 
 /* ── Типографика ── */
 h1,h2,h3,h4{line-height:1.06; letter-spacing:-.035em; font-weight:700; margin:0}
@@ -339,6 +340,110 @@ footer.site{
 .bottom .up{color:var(--ink-2); display:inline-flex; align-items:center; gap:7px}
 .bottom .up:hover{color:var(--accent)}
 
+
+/* ── Кейс: пресс-форма ── */
+.case{padding-top:clamp(40px,5vw,64px)}
+.case-head{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(24px,3.5vw,56px); align-items:start}
+@media (max-width:900px){ .case-head{grid-template-columns:1fr} }
+
+.case-facts{
+  display:grid; grid-template-columns:repeat(2,1fr); gap:1px; margin:0;
+  background:var(--line-soft); border:1px solid var(--line-soft); border-radius:4px; overflow:hidden;
+}
+.case-facts .fact{background:var(--bg-2); padding:13px 15px 15px; display:flex; flex-direction:column; gap:4px}
+.case-facts dt{margin:0; font:500 10.5px/1.3 var(--mono); letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3)}
+.case-facts dd{margin:0; font:600 14px/1.35 var(--font); color:var(--ink)}
+@media (max-width:520px){ .case-facts{grid-template-columns:1fr} }
+
+.case-result{
+  display:flex; gap:14px; align-items:flex-start; margin-top:20px;
+  border-left:2px solid var(--accent); padding:4px 0 4px 18px;
+}
+.case-result b{color:var(--accent); font:600 14px/1.4 var(--mono); letter-spacing:.02em; flex:none; padding-top:2px}
+.case-result p{margin:0; font-size:15px}
+
+/* ── 3D-просмотрщик ── */
+.viewer-card{
+  margin-top:clamp(26px,3.5vw,40px);
+  border:1px solid var(--line); border-radius:4px; overflow:hidden;
+  background:linear-gradient(160deg,#1c2429,#151b1f);
+}
+.viewer-tabs{display:flex; gap:0; border-bottom:1px solid var(--line-soft)}
+.viewer-tabs button{
+  flex:1; padding:14px 18px; background:transparent; border:none; cursor:pointer;
+  font:500 13px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-2); border-bottom:2px solid transparent; transition:color .18s, background .18s;
+}
+.viewer-tabs button:hover{color:var(--ink); background:rgba(255,255,255,.03)}
+.viewer-tabs button.is-active{color:var(--accent); border-bottom-color:var(--accent)}
+
+.viewer-stage{position:relative; aspect-ratio:16/10; min-height:320px; background:var(--bg)}
+@media (max-width:700px){ .viewer-stage{aspect-ratio:4/3} }
+
+.viewer-poster{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background-size:cover; background-position:center;
+}
+.viewer-poster::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(20,25,28,.25), rgba(20,25,28,.72));
+}
+.viewer-start{
+  position:relative; z-index:1; display:inline-flex; align-items:center; gap:10px;
+  background:var(--accent); color:#14191c; border:none; cursor:pointer;
+  padding:15px 26px; font:700 15px/1 var(--font); border-radius:3px;
+  transition:background .18s, transform .18s;
+}
+.viewer-start:hover{background:var(--accent-2)}
+.viewer-start:active{transform:translateY(1px)}
+.viewer-start svg{width:18px; height:18px}
+
+.viewer-canvas{display:none}
+.viewer-card.is-open .viewer-canvas{display:block}
+.viewer-card.is-open .viewer-poster{display:none}
+[data-viewer]{position:absolute; inset:0}
+[data-viewer] canvas{display:block; width:100% !important; height:100% !important; touch-action:none}
+
+.viewer-status{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  font:500 13px/1 var(--mono); letter-spacing:.08em; color:var(--ink-2);
+  background:rgba(20,25,28,.85); padding:10px 16px; border-radius:3px;
+  border:1px solid var(--line-soft); pointer-events:none; z-index:2;
+}
+.viewer-status.is-error{color:#ff8a8a; border-color:#6b3535}
+
+.viewer-tools{
+  display:flex; flex-wrap:wrap; gap:8px; padding:14px 16px;
+  border-top:1px solid var(--line-soft); background:rgba(20,25,28,.55);
+}
+.viewer-tools .grp{display:flex; gap:6px}
+.viewer-tools .grp + .grp{margin-left:8px; padding-left:14px; border-left:1px solid var(--line-soft)}
+.vbtn{
+  font:500 12px/1 var(--mono); letter-spacing:.04em;
+  padding:9px 12px; border-radius:3px; cursor:pointer;
+  background:rgba(255,255,255,.04); color:var(--ink-2);
+  border:1px solid transparent; transition:color .16s, background .16s, border-color .16s;
+}
+.vbtn:hover{color:var(--ink); background:rgba(255,255,255,.08)}
+.vbtn.is-active{color:var(--accent); background:rgba(255,144,70,.10); border-color:rgba(255,144,70,.35)}
+.vbtn:disabled{opacity:.4; cursor:not-allowed}
+
+.viewer-caption{
+  padding:12px 16px; border-top:1px solid var(--line-soft);
+  font:400 11.5px/1.5 var(--mono); letter-spacing:.04em; color:var(--ink-3);
+}
+
+/* ── Чертёж: галерея листов ── */
+.sheets{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px}
+@media (max-width:900px){ .sheets{grid-template-columns:1fr} }
+.sheet{position:relative; display:block; border:1px solid var(--line-soft); border-radius:3px;
+  overflow:hidden; background:#fff; transition:border-color .2s, transform .2s}
+.sheet:hover{border-color:var(--accent); transform:translateY(-2px)}
+.sheet img{display:block; width:100%; height:auto}
+.sheet span{position:absolute; left:10px; bottom:10px;
+  font:500 10.5px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase;
+  background:rgba(20,25,28,.88); color:var(--ink); padding:6px 9px; border-radius:2px}
+
 /* ── Анимация появления ── */
 .reveal{opacity:1; transform:none; transition:opacity .6s cubic-bezier(.2,.7,.3,1), transform .6s cubic-bezier(.2,.7,.3,1)}
 html.js .reveal{opacity:0; transform:translateY(16px)}
@@ -364,6 +469,7 @@ html.js .reveal.is-in{opacity:1; transform:none}
 
     <nav class="main" aria-label="Основная навигация">
       <a href="#case">Кейс</a>
+      <a href="#pressform">Пресс-форма</a>
       <a href="#projects">Разработки</a>
       <a href="#workshop">Мастерская</a>
       <a href="#contact" class="cta">Связаться&nbsp;↗</a>
@@ -569,10 +675,148 @@ html.js .reveal.is-in{opacity:1; transform:none}
       </div>
     </section>
 
+
+    <!-- ══════════ КЕЙС: ПРЕСС-ФОРМА ══════════ -->
+    <section id="pressform" class="case" aria-labelledby="pf-title">
+      <div class="reveal">
+        <p class="label"><span class="idx">02 /</span> Кейс · Оснастка</p>
+        <h2 id="pf-title">Пресс-форма для пластиковых<br>пряжек — 4 вида в одном блоке</h2>
+      </div>
+
+      <div class="case-head reveal" style="margin-top:26px">
+        <div>
+          <p>Оснастка проектировалась для проверки оборудования и отработки первичного
+          запуска литья под давлением. В одном блоке — четыре формообразующих
+          гнезда под пряжки для ремней.</p>
+
+          <div class="steps" style="margin-top:26px">
+            <div class="step">
+              <span class="k">Задача</span>
+              <p>Спроектировать и изготовить пресс-форму под четыре вида пластиковых
+              пряжек — для проверки литьевого аппарата и отработки первого запуска.</p>
+            </div>
+            <div class="step">
+              <span class="k">Ограничения</span>
+              <p>Первое изделие: нужен доступный материал с простой обработкой — выбрали
+              В95, он подходил для первой оснастки. Четыре гнезда — в одном блоке,
+              чтобы обойтись одной формой.</p>
+            </div>
+            <div class="step">
+              <span class="k">Личный вклад</span>
+              <p>Проектирование, КД и изготовление. Все 13 тел сборки изготовлены
+              нами: от плит и втулок до формообразующих вставок.</p>
+            </div>
+            <div class="step">
+              <span class="k">Результат</span>
+              <p>Отлито несколько изделий, все проверены в работе. Форма отработала
+              первичный запуск и передана на хранение — задача закрыта.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <dl class="case-facts">
+            <div class="fact"><dt>Материал</dt><dd>В95оч ГОСТ 4784-2019</dd></div>
+            <div class="fact"><dt>Масса плиты</dt><dd>2,43 кг</dd></div>
+            <div class="fact"><dt>Габарит плиты</dt><dd>150 × 180 × 37,2 мм</dd></div>
+            <div class="fact"><dt>Тел в сборке</dt><dd>13</dd></div>
+            <div class="fact"><dt>Гнезда</dt><dd>4 вида пряжек</dd></div>
+            <div class="fact"><dt>Чертёж</dt><dd>8 листов А3 · КОМПАС-3D</dd></div>
+            <div class="fact"><dt>Точность</dt><dd>±0,01 · Ra 0,4</dd></div>
+          </dl>
+          <div class="case-result">
+            <b>Итог</b>
+            <p>Оснастка справилась с первичным запуском и больше не нужна —
+            отлитые изделия прошли проверку.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 3D-просмотрщик ── -->
+      <div class="viewer-card reveal" data-viewer-card
+           data-src="models/assembly.glb"
+           data-aria="3D-сборка пресс-формы для пряжек: 13 тел, разнесённый вид">
+        <div class="viewer-tabs" role="tablist" aria-label="Модели пресс-формы">
+          <button type="button" role="tab" class="is-active" aria-selected="true"
+                  data-model="models/assembly.glb"
+                  data-poster="works/press-form-assembly.jpg"
+                  data-aria="3D-сборка пресс-формы: 13 тел">Сборка</button>
+          <button type="button" role="tab" aria-selected="false"
+                  data-model="models/part_plate.glb"
+                  data-poster="works/press-form-plate.jpg"
+                  data-aria="3D-плита формообразующая подвижная">Плита</button>
+        </div>
+
+        <div class="viewer-stage">
+          <div class="viewer-poster"
+               style="background-image:url('works/press-form-assembly.jpg')">
+            <button type="button" class="viewer-start" data-viewer-start>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/>
+              </svg>
+              Вращать 3D-модель
+            </button>
+          </div>
+
+          <div class="viewer-canvas" data-viewer hidden>
+            <div class="viewer-status" data-viewer-status hidden></div>
+          </div>
+        </div>
+
+        <div class="viewer-tools" data-viewer-tools hidden>
+          <div class="grp">
+            <button type="button" class="vbtn" data-view="iso">Изометрия</button>
+            <button type="button" class="vbtn" data-view="front">Спереди</button>
+            <button type="button" class="vbtn" data-view="side">Сбоку</button>
+            <button type="button" class="vbtn" data-view="top">Сверху</button>
+          </div>
+          <div class="grp">
+            <button type="button" class="vbtn" data-toggle="edges">Рёбра</button>
+            <button type="button" class="vbtn" data-toggle="transparent">Прозрачность</button>
+            <button type="button" class="vbtn" data-toggle="explode">Разнести</button>
+            <button type="button" class="vbtn" data-toggle="reset">Сброс</button>
+          </div>
+        </div>
+
+        <div class="viewer-caption">
+          Локальный Three.js · модель загружается только по нажатию ·
+          <a href="models/assembly.glb" download style="color:var(--accent)">скачать сборку .glb</a> ·
+          <a href="models/part_plate.glb" download style="color:var(--accent)">скачать плиту .glb</a>
+        </div>
+      </div>
+
+      <!-- ── Чертёж ── -->
+      <div class="reveal" style="margin-top:clamp(26px,3.5vw,44px)">
+        <p class="label" style="color:var(--ink-3)">Чертёж · 8 листов А3, листы 1, 2 и 5</p>
+        <div class="sheets">
+          <a class="sheet" href="works/press-form-drawing-sheet-1.jpg" target="_blank" rel="noopener">
+            <img src="works/press-form-drawing-sheet-1.jpg" width="1600" height="1133" loading="lazy"
+                 alt="Лист 1: плита формообразующая подвижная — общий вид с размерами">
+            <span>Лист 1 · общий вид</span>
+          </a>
+          <a class="sheet" href="works/press-form-drawing-sheet-2.jpg" target="_blank" rel="noopener">
+            <img src="works/press-form-drawing-sheet-2.jpg" width="1600" height="1133" loading="lazy"
+                 alt="Лист 2: плита формообразующая подвижная — вид сверху с координатами отверстий">
+            <span>Лист 2 · отверстия</span>
+          </a>
+          <a class="sheet" href="works/press-form-drawing-sheet-5.jpg" target="_blank" rel="noopener">
+            <img src="works/press-form-drawing-sheet-5.jpg" width="1600" height="1133" loading="lazy"
+                 alt="Лист 5: формообразующие элементы пряжек — увеличенные сечения">
+            <span>Лист 5 · формообразующие</span>
+          </a>
+        </div>
+        <p style="margin-top:14px; font-size:14px; color:var(--ink-3)">
+          Чертёж опубликован без штампа: имена, подписи и обозначения удалены.
+          Полный комплект — 8 листов, ЕСКД: допуски ±0,01, шероховатость Ra 0,4
+          на формообразующих элементах, ГОСТ 27358-87.
+        </p>
+      </div>
+    </section>
+
     <!-- ══════════ РАЗРАБОТКИ ══════════ -->
     <section id="projects" aria-labelledby="projects-title">
       <div class="reveal">
-        <p class="label"><span class="idx">02 /</span> Разработки</p>
+        <p class="label"><span class="idx">03 /</span> Разработки</p>
         <h2 id="projects-title">Инженерные разработки</h2>
         <p>Выпущенные изделия, проектные работы и направления, которые находятся
         в исследовании — разделены намеренно.</p>
@@ -581,10 +825,10 @@ html.js .reveal.is-in{opacity:1; transform:none}
       <div class="grid-3 reveal" style="margin-top:34px">
         <article class="card">
           <span class="tag done">Изготовлено</span>
-          <h3>Пресс-формы для литья пластика</h3>
-          <p>Две простые пресс-формы для литья пластика под давлением — разработка
-          и изготовление выполнены самостоятельно.</p>
-          <div class="meta">Оснастка · Пластик · Литьё</div>
+          <h3>Пресс-форма для пряжек — 4 вида</h3>
+          <p>Оснастка под четыре вида пластиковых пряжек: 13 тел, 8 листов КД,
+          отработанный запуск. Плюс вторая форма для литья под давлением.</p>
+          <div class="meta">Оснастка · Пластик · Литьё · <a href="#pressform" style="color:var(--accent)">Смотреть кейс ↗</a></div>
         </article>
 
         <article class="card">
@@ -608,7 +852,7 @@ html.js .reveal.is-in{opacity:1; transform:none}
     <!-- ══════════ МАСТЕРСКАЯ ══════════ -->
     <section id="workshop" aria-labelledby="workshop-title">
       <div class="reveal">
-        <p class="label"><span class="idx">03 /</span> Ресурсы</p>
+        <p class="label"><span class="idx">04 /</span> Ресурсы</p>
         <h2 id="workshop-title">Собственная мастерская</h2>
         <p>Возможность изготовить и проверить опытный образец, не передавая
         конструкцию на сторону — от черновой обработки до готовой детали.</p>
@@ -676,7 +920,7 @@ html.js .reveal.is-in{opacity:1; transform:none}
     <section aria-labelledby="story-title">
       <div class="story reveal">
         <div>
-          <p class="label"><span class="idx">04 /</span> Название</p>
+          <p class="label"><span class="idx">05 /</span> Название</p>
           <h2 id="story-title">Почему<br>«Безумный кузнец»?</h2>
         </div>
         <blockquote>
@@ -799,5 +1043,6 @@ html.js .reveal.is-in{opacity:1; transform:none}
   "knowsAbout": ["Машиностроение", "Пресс-формы", "КОМПАС-3D", "SolidCAM", "PowerMill", "ЧПУ"]
 }
 </script>
+<script type="module" src="viewer.js"></script>
 </body>
 </html>
