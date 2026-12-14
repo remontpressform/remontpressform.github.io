@@ -134,11 +134,16 @@ class ModelViewer {
         /* материал: матовый металл сайта */
         this.root.traverse((o) => {
           if (!o.isMesh) return;
+          /* подстраховка: без нормалей освещение даёт чёрный цвет */
+          if (!o.geometry.attributes.normal) {
+            o.geometry.computeVertexNormals();
+          }
           const mat = new THREE.MeshStandardMaterial({
             color: COLORS.metal,
-            metalness: 0.55,
-            roughness: 0.42,
-            flatShading: false,
+            metalness: 0.45,
+            roughness: 0.5,
+            /* CAD-вид: плоские грани без «мыла» по сглаженным нормалям */
+            flatShading: true,
           });
           o.material = mat;
           o.userData.baseZ = o.position.z;
