@@ -134,7 +134,7 @@ nav.main a.cta{
 }
 nav.main a.cta:hover{background:var(--accent-2); color:#14191c}
 
-@media (max-width:820px){
+@media (max-width:960px){
   nav.main{display:none}
 }
 
@@ -470,6 +470,7 @@ html.js .reveal.is-in{opacity:1; transform:none}
     <nav class="main" aria-label="Основная навигация">
       <a href="#case">Кейс</a>
       <a href="#pressform">Пресс-форма</a>
+      <a href="#machines">Станки</a>
       <a href="#projects">Разработки</a>
       <a href="#workshop">Мастерская</a>
       <a href="#contact" class="cta">Связаться&nbsp;↗</a>
@@ -744,6 +745,7 @@ html.js .reveal.is-in{opacity:1; transform:none}
           <button type="button" role="tab" aria-selected="false"
                   data-model="models/part_plate.glb"
                   data-poster="works/press-form-plate.jpg"
+                  data-explode="0"
                   data-aria="3D-плита формообразующая подвижная">Плита</button>
         </div>
 
@@ -813,10 +815,428 @@ html.js .reveal.is-in{opacity:1; transform:none}
       </div>
     </section>
 
+    <!-- ══════════ КЕЙС: ПРЕСС-ФОРМА ЛЮКА ══════════ -->
+    <section id="mold-hatch" class="case" aria-labelledby="mh-title">
+      <div class="reveal">
+        <p class="label"><span class="idx">03 /</span> Кейс · Оснастка</p>
+        <h2 id="mh-title">Пресс-форма для дверцы люка —<br>18 тел, четыре блока матриц</h2>
+      </div>
+
+      <div class="case-head reveal" style="margin-top:26px">
+        <div>
+          <p>Вторая форма в портфеле — под литьё дверцы люка 218 × 318 мм.
+          Спроектирована с нуля: подвижная и неподвижная половины, опорные плиты
+          и колонны, толкающая система и литниковый узел.</p>
+
+          <div class="steps" style="margin-top:26px">
+            <div class="step">
+              <span class="k">Задача</span>
+              <p>Спроектировать пресс-форму под литьё под давлением дверцы люка
+              218 × 318 мм.</p>
+            </div>
+            <div class="step">
+              <span class="k">Ограничения</span>
+              <p>Форма разводится на подвижную и неподвижную половины;
+              габарит в плане — 320 × 370 мм, высота — 524 мм.</p>
+            </div>
+            <div class="step">
+              <span class="k">Личный вклад</span>
+              <p>Проектирование от нуля: четыре блока матриц, опорные плиты, колонны,
+              плита толкателя с четырьмя направляющими, литниковая втулка,
+              центрирующее кольцо D100 и вставной знак.</p>
+            </div>
+            <div class="step">
+              <span class="k">Результат</span>
+              <p>Сборка из 18 тел спроектирована целиком — от блоков матриц
+              до толкающей системы. 3D-модель — в просмотрщике ниже.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <dl class="case-facts">
+            <div class="fact"><dt>Габарит</dt><dd>320 × 370 × 524 мм</dd></div>
+            <div class="fact"><dt>Тел в сборке</dt><dd>18</dd></div>
+            <div class="fact"><dt>Блоков матриц</dt><dd>4 · подвижная / неподвижная</dd></div>
+            <div class="fact"><dt>Изделие</dt><dd>дверца люка 218 × 318 мм</dd></div>
+            <div class="fact"><dt>Толкающая система</dt><dd>плита · опорная плита · 4 направляющие</dd></div>
+            <div class="fact"><dt>Центровка</dt><dd>кольцо D100</dd></div>
+            <div class="fact"><dt>Формообразующее</dt><dd>вставной знак</dd></div>
+          </dl>
+          <div class="case-result">
+            <b>Итог</b>
+            <p>Полная сборка формы в 18 тел — от блоков матриц до толкающей
+            системы и литникового узла.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 3D-просмотрщик ── -->
+      <div class="viewer-card reveal" data-viewer-card
+           data-src="models/mold-hatch-assembly.glb"
+           data-aria="3D-сборка пресс-формы для дверцы люка: 18 тел">
+        <div class="viewer-stage">
+          <div class="viewer-poster"
+               style="background-image:url('works/mold-hatch-assembly.jpg')">
+            <button type="button" class="viewer-start" data-viewer-start>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/>
+              </svg>
+              Вращать 3D-модель
+            </button>
+          </div>
+
+          <div class="viewer-canvas" data-viewer hidden>
+            <div class="viewer-status" data-viewer-status hidden></div>
+          </div>
+        </div>
+
+        <div class="viewer-tools" data-viewer-tools hidden>
+          <div class="grp">
+            <button type="button" class="vbtn" data-view="iso">Изометрия</button>
+            <button type="button" class="vbtn" data-view="front">Спереди</button>
+            <button type="button" class="vbtn" data-view="side">Сбоку</button>
+            <button type="button" class="vbtn" data-view="top">Сверху</button>
+          </div>
+          <div class="grp">
+            <button type="button" class="vbtn" data-toggle="edges">Рёбра</button>
+            <button type="button" class="vbtn" data-toggle="transparent">Прозрачность</button>
+            <button type="button" class="vbtn" data-toggle="explode">Разнести</button>
+            <button type="button" class="vbtn" data-toggle="reset">Сброс</button>
+          </div>
+        </div>
+
+        <div class="viewer-caption">
+          Локальный Three.js · модель загружается только по нажатию ·
+          <a href="models/mold-hatch-assembly.glb" download style="color:var(--accent)">скачать сборку .glb</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ КЕЙС: КВАДРОКОПТЕР ══════════ -->
+    <section id="drone" class="case" aria-labelledby="dr-title">
+      <div class="reveal">
+        <p class="label"><span class="idx">04 /</span> Кейс · Летательный аппарат</p>
+        <h2 id="dr-title">Квадрокоптер собственной конструкции —<br>аппарат и мотор</h2>
+      </div>
+
+      <div class="case-head reveal" style="margin-top:26px">
+        <div>
+          <p>Личный проект: квадрокоптер целиком и отдельно мотор под него.
+          В сборке аппарата — корпус, хвост, четыре винтомоторные группы
+          с винтами 10 дюймов и батарейный отсек на 24 ячейки.</p>
+
+          <div class="steps" style="margin-top:26px">
+            <div class="step">
+              <span class="k">Задача</span>
+              <p>Спроектировать квадрокоптер и мотор под него: корпус,
+              винтомоторная группа, батарейный отсек.</p>
+            </div>
+            <div class="step">
+              <span class="k">Ограничения</span>
+              <p>Компоновка в одном корпусе: четыре винтомоторные группы
+              с винтами 10 дюймов, батарея из 24 ячеек внутри корпуса.</p>
+            </div>
+            <div class="step">
+              <span class="k">Личный вклад</span>
+              <p>Проектирование и сборка: 311 тел аппарата и 66 тел мотора.
+              В аппарате — корпус, хвост, винтомоторная группа; в моторе — ротор,
+              вал, крышка ротора, клёпочные соединения, подшипники
+              4А-1000085 ГОСТ 10058-90 и винт 10 дюймов.</p>
+            </div>
+            <div class="step">
+              <span class="k">Результат</span>
+              <p>Две отдельные сборки — аппарат (311 тел) и мотор (66 тел). Обе
+              открыты в просмотрщике: вкладки «Аппарат» и «Мотор».</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <dl class="case-facts">
+            <div class="fact"><dt>Габарит аппарата</dt><dd>692 × 456 × 580 мм</dd></div>
+            <div class="fact"><dt>Тел в сборке</dt><dd>311</dd></div>
+            <div class="fact"><dt>Винты</dt><dd>4 × 10 дюймов</dd></div>
+            <div class="fact"><dt>Моторы</dt><dd>4 × Ø 41 × 40 мм</dd></div>
+            <div class="fact"><dt>Мотор: тел</dt><dd>66</dd></div>
+            <div class="fact"><dt>Подшипники</dt><dd>4А-1000085 ГОСТ 10058-90</dd></div>
+            <div class="fact"><dt>Батарея</dt><dd>24 ячейки</dd></div>
+          </dl>
+          <div class="case-result">
+            <b>Итог</b>
+            <p>Личный проект: аппарат из 311 тел и отдельно мотор с винтом
+            10 дюймов.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 3D-просмотрщик ── -->
+      <div class="viewer-card reveal" data-viewer-card
+           data-src="models/drone-assembly.glb"
+           data-aria="3D-сборка квадрокоптера: 311 тел">
+        <div class="viewer-tabs" role="tablist" aria-label="Модели квадрокоптера">
+          <button type="button" role="tab" class="is-active" aria-selected="true"
+                  data-model="models/drone-assembly.glb"
+                  data-poster="works/drone-assembly.jpg"
+                  data-aria="3D-сборка квадрокоптера: 311 тел">Аппарат</button>
+          <button type="button" role="tab" aria-selected="false"
+                  data-model="models/motor-assembly.glb"
+                  data-poster="works/motor-assembly.jpg"
+                  data-cam="0.72,-0.42,0.6"
+                  data-aria="3D-модель мотора для квадрокоптера с винтом 10 дюймов: 66 тел">Мотор</button>
+        </div>
+
+        <div class="viewer-stage">
+          <div class="viewer-poster"
+               style="background-image:url('works/drone-assembly.jpg')">
+            <button type="button" class="viewer-start" data-viewer-start>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/>
+              </svg>
+              Вращать 3D-модель
+            </button>
+          </div>
+
+          <div class="viewer-canvas" data-viewer hidden>
+            <div class="viewer-status" data-viewer-status hidden></div>
+          </div>
+        </div>
+
+        <div class="viewer-tools" data-viewer-tools hidden>
+          <div class="grp">
+            <button type="button" class="vbtn" data-view="iso">Изометрия</button>
+            <button type="button" class="vbtn" data-view="front">Спереди</button>
+            <button type="button" class="vbtn" data-view="side">Сбоку</button>
+            <button type="button" class="vbtn" data-view="top">Сверху</button>
+          </div>
+          <div class="grp">
+            <button type="button" class="vbtn" data-toggle="edges">Рёбра</button>
+            <button type="button" class="vbtn" data-toggle="transparent">Прозрачность</button>
+            <button type="button" class="vbtn" data-toggle="explode">Разнести</button>
+            <button type="button" class="vbtn" data-toggle="reset">Сброс</button>
+          </div>
+        </div>
+
+        <div class="viewer-caption">
+          Локальный Three.js · модель загружается только по нажатию ·
+          <a href="models/drone-assembly.glb" download style="color:var(--accent)">скачать аппарат .glb</a> ·
+          <a href="models/motor-assembly.glb" download style="color:var(--accent)">скачать мотор .glb</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ КЕЙС: МАНГАЛЬНАЯ ЗОНА ══════════ -->
+    <section id="mangal" class="case" aria-labelledby="mg-title">
+      <div class="reveal">
+        <p class="label"><span class="idx">05 /</span> Кейс · Металлоконструкция</p>
+        <h2 id="mg-title">Мангальная зона с навесом —<br>93 тела</h2>
+      </div>
+
+      <div class="case-head reveal" style="margin-top:26px">
+        <div>
+          <p>Металлоконструкция для участка: каркас из профильной трубы 50 × 50,
+          полки и нижняя решётка из прутка 20 × 20, два лотка и наклонный
+          навес 1400 × 846 мм.</p>
+
+          <div class="steps" style="margin-top:26px">
+            <div class="step">
+              <span class="k">Задача</span>
+              <p>Спроектировать мангальную зону: каркас, полки, лотки и навес
+              в одном узле.</p>
+            </div>
+            <div class="step">
+              <span class="k">Ограничения</span>
+              <p>Габарит в плане — 1400 × 846 мм, высота — 2,1 м; каркас —
+              профильная труба 50 × 50, решётки — пруток 20 × 20.</p>
+            </div>
+            <div class="step">
+              <span class="k">Личный вклад</span>
+              <p>Проектирование всего узла: каркас из профтрубы 50 × 50, полки
+              и нижняя решётка из прутка 20 × 20, два лотка 825 × 325 × 100 мм
+              с ручками, наклонный навес 1400 × 846 мм с тремя рёбрами.</p>
+            </div>
+            <div class="step">
+              <span class="k">Результат</span>
+              <p>Сборка из 93 тел спроектирована; модель — в просмотрщике ниже.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <dl class="case-facts">
+            <div class="fact"><dt>Габарит</dt><dd>1400 × 846 × 2103 мм</dd></div>
+            <div class="fact"><dt>Тел в сборке</dt><dd>93</dd></div>
+            <div class="fact"><dt>Каркас</dt><dd>профтруба 50 × 50</dd></div>
+            <div class="fact"><dt>Стойки</dt><dd>2 × 1800 мм</dd></div>
+            <div class="fact"><dt>Полки</dt><dd>350 × 100 · 850 × 350 мм · пруток 20 × 20</dd></div>
+            <div class="fact"><dt>Лотки</dt><dd>2 × 825 × 325 × 100 мм</dd></div>
+            <div class="fact"><dt>Навес</dt><dd>1400 × 846 мм · наклонный</dd></div>
+          </dl>
+          <div class="case-result">
+            <b>Итог</b>
+            <p>Личный проект: мангальная зона из 93 тел — каркас, полки,
+            лотки и навес.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 3D-просмотрщик ── -->
+      <div class="viewer-card reveal" data-viewer-card
+           data-src="models/mangal-assembly.glb"
+           data-aria="3D-сборка мангальной зоны: 93 тела">
+        <div class="viewer-stage">
+          <div class="viewer-poster"
+               style="background-image:url('works/mangal-assembly.jpg')">
+            <button type="button" class="viewer-start" data-viewer-start>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/>
+              </svg>
+              Вращать 3D-модель
+            </button>
+          </div>
+
+          <div class="viewer-canvas" data-viewer hidden>
+            <div class="viewer-status" data-viewer-status hidden></div>
+          </div>
+        </div>
+
+        <div class="viewer-tools" data-viewer-tools hidden>
+          <div class="grp">
+            <button type="button" class="vbtn" data-view="iso">Изометрия</button>
+            <button type="button" class="vbtn" data-view="front">Спереди</button>
+            <button type="button" class="vbtn" data-view="side">Сбоку</button>
+            <button type="button" class="vbtn" data-view="top">Сверху</button>
+          </div>
+          <div class="grp">
+            <button type="button" class="vbtn" data-toggle="edges">Рёбра</button>
+            <button type="button" class="vbtn" data-toggle="transparent">Прозрачность</button>
+            <button type="button" class="vbtn" data-toggle="explode">Разнести</button>
+            <button type="button" class="vbtn" data-toggle="reset">Сброс</button>
+          </div>
+        </div>
+
+        <div class="viewer-caption">
+          Локальный Three.js · модель загружается только по нажатию ·
+          <a href="models/mangal-assembly.glb" download style="color:var(--accent)">скачать сборку .glb</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ КЕЙС: СТАНКИ ЧПУ ══════════ -->
+    <section id="machines" class="case" aria-labelledby="mc-title">
+      <div class="reveal">
+        <p class="label"><span class="idx">06 /</span> Кейс · Станки ЧПУ</p>
+        <h2 id="mc-title">Токарный и фрезерный станки с ЧПУ —<br>личные проекты</h2>
+      </div>
+
+      <div class="case-head reveal" style="margin-top:26px">
+        <div>
+          <p>Два станка личной разработки: токарный и фрезерный. Станины
+          с рёбрами жёсткости и заполнением, рельсовые направляющие GRH,
+          ШВП, узлы шпинделя и резцедержки.</p>
+
+          <div class="steps" style="margin-top:26px">
+            <div class="step">
+              <span class="k">Задача</span>
+              <p>Спроектировать токарный и фрезерный станки с ЧПУ: станины,
+              направляющие, приводы, шпиндельные узлы.</p>
+            </div>
+            <div class="step">
+              <span class="k">Ограничения</span>
+              <p>Комплектующие — серийные: рельсы и каретки GRH30 / GRH45, ШВП
+              SFU3210 и SF4010, подшипники 113512 ГОСТ 5721-75, крепёж
+              ГОСТ 11738-84.</p>
+            </div>
+            <div class="step">
+              <span class="k">Личный вклад</span>
+              <p>Проектирование станин (стенки, перегородки, рёбра, заполнение),
+              стоек оси Z, узлов шпинделя и резцедержки; подбор и компоновка
+              направляющих и ШВП.</p>
+            </div>
+            <div class="step">
+              <span class="k">Результат</span>
+              <p>Две сборки — токарный (234 тела) и фрезерный (131 тело). Обе —
+              в просмотрщике: вкладки «Токарный» и «Фрезерный».</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <dl class="case-facts">
+            <div class="fact"><dt>Токарный</dt><dd>1200 × 881 × 1046 мм</dd></div>
+            <div class="fact"><dt>Токарный: тел</dt><dd>234</dd></div>
+            <div class="fact"><dt>Фрезерный</dt><dd>1350 × 2305 × 1960 мм</dd></div>
+            <div class="fact"><dt>Фрезерный: тел</dt><dd>131</dd></div>
+            <div class="fact"><dt>Направляющие</dt><dd>рельсы GRH30 / GRH45</dd></div>
+            <div class="fact"><dt>ШВП</dt><dd>SFU3210 · SF4010 · токарный</dd></div>
+            <div class="fact"><dt>Подшипники</dt><dd>113512 ГОСТ 5721-75</dd></div>
+          </dl>
+          <div class="case-result">
+            <b>Итог</b>
+            <p>Личные проекты: две сборки станков с ЧПУ — токарный (234 тела)
+            и фрезерный (131 тело).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 3D-просмотрщик ── -->
+      <div class="viewer-card reveal" data-viewer-card
+           data-src="models/lathe-assembly.glb"
+           data-aria="3D-сборка токарного станка с ЧПУ: 234 тела">
+        <div class="viewer-tabs" role="tablist" aria-label="Модели станков">
+          <button type="button" role="tab" class="is-active" aria-selected="true"
+                  data-model="models/lathe-assembly.glb"
+                  data-poster="works/lathe-assembly.jpg"
+                  data-aria="3D-сборка токарного станка с ЧПУ: 234 тела">Токарный</button>
+          <button type="button" role="tab" aria-selected="false"
+                  data-model="models/mill-assembly.glb"
+                  data-poster="works/mill-assembly.jpg"
+                  data-aria="3D-сборка фрезерного станка с ЧПУ: 131 тело">Фрезерный</button>
+        </div>
+
+        <div class="viewer-stage">
+          <div class="viewer-poster"
+               style="background-image:url('works/lathe-assembly.jpg')">
+            <button type="button" class="viewer-start" data-viewer-start>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/>
+              </svg>
+              Вращать 3D-модель
+            </button>
+          </div>
+
+          <div class="viewer-canvas" data-viewer hidden>
+            <div class="viewer-status" data-viewer-status hidden></div>
+          </div>
+        </div>
+
+        <div class="viewer-tools" data-viewer-tools hidden>
+          <div class="grp">
+            <button type="button" class="vbtn" data-view="iso">Изометрия</button>
+            <button type="button" class="vbtn" data-view="front">Спереди</button>
+            <button type="button" class="vbtn" data-view="side">Сбоку</button>
+            <button type="button" class="vbtn" data-view="top">Сверху</button>
+          </div>
+          <div class="grp">
+            <button type="button" class="vbtn" data-toggle="edges">Рёбра</button>
+            <button type="button" class="vbtn" data-toggle="transparent">Прозрачность</button>
+            <button type="button" class="vbtn" data-toggle="explode">Разнести</button>
+            <button type="button" class="vbtn" data-toggle="reset">Сброс</button>
+          </div>
+        </div>
+
+        <div class="viewer-caption">
+          Локальный Three.js · модель загружается только по нажатию ·
+          <a href="models/lathe-assembly.glb" download style="color:var(--accent)">скачать токарный .glb</a> ·
+          <a href="models/mill-assembly.glb" download style="color:var(--accent)">скачать фрезерный .glb</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ══════════ РАЗРАБОТКИ ══════════ -->
     <section id="projects" aria-labelledby="projects-title">
       <div class="reveal">
-        <p class="label"><span class="idx">03 /</span> Разработки</p>
+        <p class="label"><span class="idx">07 /</span> Разработки</p>
         <h2 id="projects-title">Инженерные разработки</h2>
         <p>Выпущенные изделия, проектные работы и направления, которые находятся
         в исследовании — разделены намеренно.</p>
@@ -827,10 +1247,58 @@ html.js .reveal.is-in{opacity:1; transform:none}
           <span class="tag done">Изготовлено</span>
           <h3>Пресс-форма для пряжек — 4 вида</h3>
           <p>Оснастка под четыре вида пластиковых пряжек: 13 тел, 8 листов КД,
-          отработанный запуск. Плюс вторая форма для литья под давлением.</p>
+          отработанный запуск.</p>
           <div class="meta">Оснастка · Пластик · Литьё · <a href="#pressform" style="color:var(--accent)">Смотреть кейс ↗</a></div>
         </article>
 
+        <article class="card">
+          <span class="tag proj">Проект</span>
+          <h3>Пресс-форма для дверцы люка</h3>
+          <p>Форма под литьё под давлением дверцы люка 218 × 318 мм: 18 тел,
+          четыре блока матриц, толкающая система, литниковый узел. Авторская
+          разработка с нуля.</p>
+          <div class="meta">Оснастка · Литьё · <a href="#mold-hatch" style="color:var(--accent)">Смотреть кейс ↗</a></div>
+        </article>
+
+        <article class="card">
+          <span class="tag proj">Личный проект</span>
+          <h3>Квадрокоптер и мотор</h3>
+          <p>Аппарат из 311 тел и отдельный мотор на 66 тел: винты 10 дюймов,
+          батарейный отсек на 24 ячейки, ротор, вал и подшипники.</p>
+          <div class="meta">Летательный аппарат · Приводы · <a href="#drone" style="color:var(--accent)">Смотреть кейс ↗</a></div>
+        </article>
+
+        <article class="card">
+          <span class="tag proj">Личный проект</span>
+          <h3>Мангальная зона с навесом</h3>
+          <p>Металлоконструкция 1400 × 846 мм: каркас из профтрубы 50 × 50,
+          полки и решётка из прутка 20 × 20, два лотка, наклонный навес.
+          93 тела.</p>
+          <div class="meta">Металлоконструкция · <a href="#mangal" style="color:var(--accent)">Смотреть кейс ↗</a></div>
+        </article>
+
+        <article class="card">
+          <span class="tag proj">Личный проект</span>
+          <h3>Токарный и фрезерный станки с ЧПУ</h3>
+          <p>Две сборки: токарный (234 тела) и фрезерный (131 тело) — станины
+          с рёбрами жёсткости, рельсы GRH, ШВП, шпиндельные узлы.</p>
+          <div class="meta">Станки · ЧПУ · <a href="#machines" style="color:var(--accent)">Смотреть кейс ↗</a></div>
+        </article>
+
+        <article class="card">
+          <span class="tag idea">Контакт</span>
+          <h3>Нужна форма, узел или станок?</h3>
+          <p>Опишите задачу: конструкция, оснастка, нестандартное оборудование
+          или прототип. Отвечу и предложу решение.</p>
+          <div class="meta">Открыт к проектным заказам · <a href="#contact" style="color:var(--accent)">Написать ↗</a></div>
+        </article>
+      </div>
+
+      <div class="reveal">
+        <p class="label" style="margin-top:44px; color:var(--ink-3)">Другие направления</p>
+      </div>
+
+      <div class="grid-2 reveal" style="margin-top:8px">
         <article class="card">
           <span class="tag proj">Проект</span>
           <h3>Линия автоматической сборки коробок</h3>
@@ -852,7 +1320,7 @@ html.js .reveal.is-in{opacity:1; transform:none}
     <!-- ══════════ МАСТЕРСКАЯ ══════════ -->
     <section id="workshop" aria-labelledby="workshop-title">
       <div class="reveal">
-        <p class="label"><span class="idx">04 /</span> Ресурсы</p>
+        <p class="label"><span class="idx">08 /</span> Ресурсы</p>
         <h2 id="workshop-title">Собственная мастерская</h2>
         <p>Возможность изготовить и проверить опытный образец, не передавая
         конструкцию на сторону — от черновой обработки до готовой детали.</p>
@@ -920,7 +1388,7 @@ html.js .reveal.is-in{opacity:1; transform:none}
     <section aria-labelledby="story-title">
       <div class="story reveal">
         <div>
-          <p class="label"><span class="idx">05 /</span> Название</p>
+          <p class="label"><span class="idx">09 /</span> Название</p>
           <h2 id="story-title">Почему<br>«Безумный кузнец»?</h2>
         </div>
         <blockquote>
