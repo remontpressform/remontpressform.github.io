@@ -47,6 +47,15 @@ class ModelViewer {
     this.meshStore  = [];
     this.baseZ      = new Map();
     this.bbox       = null;
+    /* ракурс камеры по умолчанию: изометрия сверху; data-cam="x,y,z" переопределяет */
+    this.camDir     = this.parseCam(opts.camDir) || [0.72, 0.55, 0.55];
+  }
+
+  parseCam(str) {
+    if (!str) return null;
+    const v = String(str).split(',').map(Number);
+    if (v.length !== 3 || v.some((n) => !isFinite(n)) || !v.some((n) => n !== 0)) return null;
+    return v;
   }
 
   setStatus(text, isError = false) {
@@ -125,10 +134,11 @@ class ModelViewer {
   loadModel(url) {
     this.setStatus(this.opts.loadingText || 'Загрузка модели…');
     const loader = new GLTFLoader();
+    const token = (this._loadToken = (this._loadToken || 0) + 1);
     loader.load(
       url,
       (gltf) => {
-        if (this.disposed) return;
+        if (this.disposed || token !== this._loadToken) return;
         this.root = gltf.scene;
 
         /* материал: матовый металл сайта */
@@ -166,6 +176,7 @@ class ModelViewer {
         }
       },
       (err) => {
+        if (token !== this._loadToken) return;
         console.error('viewer load error', err);
         this.setStatus('Не удалось загрузить модель', true);
       }
@@ -173,8 +184,12 @@ class ModelViewer {
   }
 
   /* загрузка другой модели в тот же просмотрщик */
-  load(url) {
+  load(url, opts) {
     if (!this.scene) return;
+    if (opts && 'camDir' in opts) {
+      this.opts.camDir = opts.camDir;
+      this.camDir = this.parseCam(opts.camDir) || [0.72, 0.55, 0.55];
+    }
     if (this.root) {
       this.scene.remove(this.root);
       this.meshStore.forEach((m) => {
@@ -207,9 +222,9 @@ class ModelViewer {
 
     this.defaultDist = dist;
     this.camera.position.set(
-      center.x + dist * 0.72,
-      center.y - dist * 0.62,
-      center.z + dist * 0.55
+      center.x + dist * this.camDir[0],
+      center.y + dist * this.camDir[1],
+      center.z + dist * this.camDir[2]
     );
     this.camera.near = Math.max(dist / 500, 0.01);
     this.camera.far = dist * 12;
@@ -253,22 +268,22 @@ class ModelViewer {
     }
   }
 
-  /* ── Разнесение по Z ──
+  /* ── Разнесение по Y (вверх, Three.js Y-up) ──
      Вершины GLB лежат в мировых координатах, position узлов = 0,
      поэтому опорную высоту считаем по центру геометрии каждого меша. */
   setExplode(k) {
     this.explode = k;
     if (!this.meshStore.length || !this.bbox) return;
-    const z0 = this.bbox.min.z;
-    const span = this.bbox.max.z - this.bbox.min.z || 1;
+    const y0 = this.bbox.min.y;
+    const span = this.bbox.max.y - this.bbox.min.y || 1;
 
     for (const m of this.meshStore) {
       if (!m.userData.basePos) m.userData.basePos = m.position.clone();
       m.geometry.computeBoundingBox();
       const gb = m.geometry.boundingBox;
-      const cz = (gb.min.z + gb.max.z) / 2;
-      const t = (cz - z0) / span;
-      m.position.z = m.userData.basePos.z + span * k * 0.3 * t;
+      const cy = (gb.min.y + gb.max.y) / 2;
+      const t = (cy - y0) / span;
+      m.position.y = m.userData.basePos.y + span * k * 0.3 * t;
     }
     if (this.edgeGroup) {
       /* рёбра копируют матрицу меша — при разнесении просто скрываем */
@@ -287,7 +302,7 @@ class ModelViewer {
       back:  [c.x, c.y, c.z - d],
       top:   [c.x, c.y + d, c.z],
       bottom:[c.x, c.y - d, c.z],
-      iso:   [c.x + d * 0.72, c.y - d * 0.62, c.z + d * 0.55],
+      iso:   [c.x + d * this.camDir[0], c.y + d * this.camDir[1], c.z + d * this.camDir[2]],
       side:  [c.x + d, c.y, c.z],
     }[name];
     if (!pos) return;
@@ -333,7 +348,10 @@ function initCard(card) {
   if (!url || !container || container.dataset.inited) return;
   container.dataset.inited = '1';
 
-  const viewer = new ModelViewer(container, { ariaLabel: card.dataset.aria || '3D-модель' });
+  const viewer = new ModelViewer(container, {
+    ariaLabel: card.dataset.aria || '3D-модель',
+    camDir: card.dataset.cam || '',
+  });
   viewer.init(url).catch((e) => {
     console.error(e);
     viewer.setStatus('Не удалось инициализировать просмотрщик', true);
@@ -367,11 +385,11 @@ function initCard(card) {
 
   const expBtn = card.querySelector('[data-toggle="explode"]');
   if (expBtn) {
-    let step = 0;
+    /* состояние берём из вьюера: его сбрасывают «Сброс» и смена вкладки */
     expBtn.addEventListener('click', () => {
-      step = step ? 0 : 1;
-      expBtn.classList.toggle('is-active', !!step);
-      viewer.setExplode(step ? 1 : 0);
+      const on = viewer.explode < 0.001;
+      viewer.setExplode(on ? 1 : 0);
+      expBtn.classList.toggle('is-active', on);
     });
   }
 
@@ -399,19 +417,23 @@ function initCard(card) {
       tab.setAttribute('aria-selected', 'true');
 
       const url = tab.dataset.model;
-      if (url) viewer.load(url);
+      if (url) viewer.load(url, { camDir: tab.dataset.cam || '' });
 
       /* сбрасываем визуальные состояния кнопок toggle */
       card.querySelectorAll('[data-toggle]').forEach((b) => b.classList.remove('is-active'));
-      /* у сборки разнесение доступно, у плиты — нет */
+      /* разнесение отключается атрибутом data-explode="0" на вкладке */
       const exp = card.querySelector('[data-toggle="explode"]');
-      if (exp) exp.disabled = !/assembly/i.test(url || '');
+      if (exp) exp.disabled = tab.dataset.explode === '0';
     });
   });
 
-  /* у плиты разнесение не имеет смысла — отключаем */
+  /* у детали без сборки разнесение не имеет смысла — data-explode="0" */
   const expBtn0 = card.querySelector('[data-toggle="explode"]');
-  if (expBtn0 && !/assembly/i.test(card.dataset.src || '')) expBtn0.disabled = true;
+  const activeTab0 = card.querySelector('[data-model].is-active');
+  const explodeOff0 = activeTab0
+    ? activeTab0.dataset.explode === '0'
+    : card.dataset.explode === '0';
+  if (expBtn0 && explodeOff0) expBtn0.disabled = true;
 
   card.dispatchEvent(new CustomEvent('viewer:initialized', { bubbles: true }));
 }
@@ -423,14 +445,22 @@ function bootViewers() {
     if (!trigger || !container) return;
 
     /* вкладки до запуска: меняем постер и активную модель */
-    card.querySelectorAll('[data-model]').forEach((tab) => {
+    const preTabs = card.querySelectorAll('[data-model]');
+    preTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const poster = tab.dataset.poster;
         const p = card.querySelector('.viewer-poster');
         if (p && poster) p.style.backgroundImage = `url('${poster}')`;
         if (!container.dataset.inited) {
+          preTabs.forEach((t) => {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
           card.dataset.src = tab.dataset.model;
           card.dataset.aria = tab.dataset.aria || card.dataset.aria;
+          card.dataset.cam = tab.dataset.cam || '';
         }
       });
     });
