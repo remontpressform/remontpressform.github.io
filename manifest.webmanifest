@@ -1,0 +1,32 @@
+{
+  "name": "MADFORGE · Engineering Lab",
+  "short_name": "MADFORGE",
+  "description": "Проектирование механизмов, пресс-форм и нестандартного оборудования. Конструкторская документация, программы для ЧПУ, опытное изготовление.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#14191c",
+  "theme_color": "#14191c",
+  "icons": [
+    {
+      "src": "brand/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "brand/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "brand/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
+  ]
+}

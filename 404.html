@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Страница не найдена — MADFORGE</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#14191c">
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#14191c; --bg-2:#1a2227; --line:#333d43; --line-soft:#28323a;
+  --ink:#eff2ef; --ink-2:#bcc7cc; --ink-3:#85959e;
+  --accent:#ff9046; --accent-2:#ffab72;
+  --mono: ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --font: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+  font:400 17px/1.6 var(--font); -webkit-font-smoothing:antialiased;
+  display:flex; align-items:center; justify-content:center; padding:28px;
+  position:relative; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(rgba(52,64,71,.30) 1px, transparent 1px) 0 0/64px 64px,
+    linear-gradient(90deg, rgba(52,64,71,.30) 1px, transparent 1px) 0 0/64px 64px,
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255,144,70,.08), transparent 65%);
+  mask-image:linear-gradient(to bottom,#000,#000 55%,transparent);
+  -webkit-mask-image:linear-gradient(to bottom,#000,#000 55%,transparent);
+}
+.box{position:relative; z-index:1; max-width:620px; width:100%; text-align:center}
+
+.brand{display:inline-flex; align-items:center; gap:14px; margin-bottom:44px}
+.brand svg{width:44px; height:44px; color:var(--accent); flex:none}
+.brand .txt{display:flex; flex-direction:column; line-height:1.15; text-align:left}
+.brand .name{font-weight:750; letter-spacing:.11em; font-size:16px}
+.brand .sub{font:400 10.5px/1.3 var(--mono); letter-spacing:.20em; color:var(--ink-3); text-transform:uppercase}
+
+.code{
+  font:700 clamp(72px,16vw,132px)/1 var(--mono); letter-spacing:-.05em;
+  color:transparent; -webkit-text-stroke:2px var(--accent);
+  margin:0 0 6px;
+}
+h1{font-size:clamp(22px,3.4vw,32px); line-height:1.2; letter-spacing:-.03em; margin:0 0 16px}
+p{color:var(--ink-2); margin:0 auto 12px; max-width:46ch}
+.rule{width:64px; height:2px; background:var(--accent); margin:28px auto}
+
+.drawing{
+  background:linear-gradient(rgba(52,64,71,.42) 1px, transparent 1px) 0 0/22px 22px,
+             linear-gradient(90deg, rgba(52,64,71,.42) 1px, transparent 1px) 0 0/22px 22px,
+             linear-gradient(160deg,#1d262c,#151b1f);
+  border:1px solid var(--line); border-radius:4px; padding:18px; margin:34px 0 0;
+}
+.drawing svg{width:100%; height:auto; display:block}
+
+.actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:34px}
+.btn{
+  display:inline-flex; align-items:center; gap:.6em; text-decoration:none;
+  background:var(--accent); color:#14191c; padding:14px 24px;
+  font-weight:700; font-size:15px; border-radius:3px; transition:background .18s;
+}
+.btn:hover{background:var(--accent-2)}
+.btn.ghost{background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.05); box-shadow:inset 0 0 0 1px #4d5a62}
+
+footer{
+  margin-top:44px; padding-top:20px; border-top:1px solid var(--line-soft);
+  font:400 11.5px/1.5 var(--mono); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3);
+}
+</style>
+</head>
+<body>
+<div class="box">
+
+  <a class="brand" href="/" aria-label="MADFORGE Engineering Lab — на главную">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true">
+      <polygon points="0.00,-44.00 38.11,-22.00 38.11,22.00 0.00,44.00 -38.11,22.00 -38.11,-22.00"
+               fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="round"/>
+      <g fill="none" stroke="currentColor" stroke-width="4.4">
+        <path d="M-21 13 V-13 L-10 -1.5 L1 -13 V13"/>
+        <path d="M6 13 V-13 M6 -13 H21 M6 -1.5 H17"/>
+      </g>
+    </svg>
+    <span class="txt">
+      <span class="name">MADFORGE</span>
+      <span class="sub">Engineering Lab</span>
+    </span>
+  </a>
+
+  <p class="code" aria-hidden="true">404</p>
+  <h1>Такого чертежа в архиве нет</h1>
+  <p>Страница не найдена — возможно, ссылка устарела или адрес набран с ошибкой.
+     Остальные разделы на месте.</p>
+
+  <div class="rule"></div>
+
+  <div class="drawing" aria-hidden="true">
+    <svg viewBox="0 0 420 170" role="presentation">
+      <!-- деталь с "вырванным" сегментом -->
+      <g transform="translate(96,86)" fill="none" stroke="#5f7079" stroke-width="1.4">
+        <circle r="54"/>
+        <circle r="38" stroke-dasharray="4 6"/>
+        <path d="M-70 0H70M0 -70V70" stroke-dasharray="12 4 3 4"/>
+        <path d="M38 -38 A54 54 0 0 1 38 38" stroke="#ff9046" stroke-width="2.6"/>
+      </g>
+      <!-- размер -->
+      <g stroke="#ff9046" fill="none" stroke-width=".85">
+        <path d="M24 156h144"/>
+        <path d="M24 151v10M168 151v10"/>
+      </g>
+      <text x="96" y="147" fill="#ff9046" font-family="ui-monospace,monospace" font-size="10.5"
+            text-anchor="middle" letter-spacing="1">Ø 404</text>
+
+      <!-- справа: спецификация -->
+      <g font-family="ui-monospace,monospace" font-size="10" fill="#85959e" letter-spacing="1.4">
+        <text x="238" y="46">ПОЗ. 1 · СТРАНИЦА</text>
+        <text x="238" y="70" fill="#ff9046">ОТСУТСТВУЕТ</text>
+        <text x="238" y="102">ПОЗ. 2 · ССЫЛКА</text>
+        <text x="238" y="126" fill="#ff9046">БИТАЯ</text>
+        <text x="238" y="152" fill="#5f7079" font-size="9">ЛИСТ 404 / 404</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="/">На главную ↗</a>
+    <a class="btn ghost" href="/#case">К кейсу</a>
+    <a class="btn ghost" href="/#contact">Связаться</a>
+  </div>
+
+  <footer>MADFORGE · Engineering Lab — Омск</footer>
+</div>
+</body>
+</html>

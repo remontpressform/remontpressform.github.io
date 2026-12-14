@@ -17,8 +17,17 @@
 <meta property="og:description" content="От чертежа до рабочего прототипа: конструкция, документация, ЧПУ и опытное производство.">
 <meta property="og:url" content="https://remontpressform.github.io/">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://remontpressform.github.io/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MADFORGE · Engineering Lab — от чертежа до рабочего прототипа">
+<meta name="twitter:image" content="https://remontpressform.github.io/brand/og-image.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 56 18v28L32 60 8 46V18z' fill='%23ff9046'/%3E%3Cpath d='M14 41V23h6l6 9 6-9h6v18h-5V31l-5 8h-4l-5-8v10z' fill='%2314191c'/%3E%3Cpath d='M40 23h9v4h-5v3h4v4h-4v7h-4z' fill='%2314191c'/%3E%3C/svg%3E">
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="sitemap" href="sitemap.xml" type="application/xml">
 
 <script>document.documentElement.className+=" js";</script>
 <style>
@@ -105,7 +114,8 @@ header.site .bar{
   height:70px;
 }
 .brand{display:flex; align-items:center; gap:12px; min-width:0}
-.brand svg{width:34px; height:34px; flex:none}
+.brand svg.brand-mark{width:38px; height:38px; flex:none; color:var(--accent); transition:transform .25s}
+.brand:hover svg.brand-mark{transform:rotate(-8deg)}
 .brand .txt{display:flex; flex-direction:column; line-height:1.15; min-width:0}
 .brand .name{font-weight:750; letter-spacing:.11em; font-size:15.5px}
 .brand .sub{font:400 10.5px/1.3 var(--mono); letter-spacing:.20em; color:var(--ink-3); text-transform:uppercase}
@@ -342,11 +352,9 @@ html.js .reveal.is-in{opacity:1; transform:none}
 
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="#" aria-label="MADFORGE Engineering Lab — на главную">
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 4 56 18v28L32 60 8 46V18z" fill="#ff9046"/>
-        <path d="M14 41V23h6l6 9 6-9h6v18h-5V31l-5 8h-4l-5-8v10z" fill="#14191c"/>
-        <path d="M40 23h9v4h-5v3h4v4h-4v7h-4z" fill="#14191c"/>
+    <a class="brand" href="#main" aria-label="MADFORGE Engineering Lab — на главную">
+      <svg class="brand-mark" viewBox="-50 -50 100 100" aria-hidden="true">
+        <polygon points="0.00,-44.00 38.11,-22.00 38.11,22.00 0.00,44.00 -38.11,22.00 -38.11,-22.00" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="round"/><g fill="none" stroke="currentColor" stroke-width="4.4"><path d="M-21.0 13.0 V-13.0 L-10.0 -1.5 L1.0 -13.0 V13.0"/><path d="M6.0 13.0 V-13.0 M6.0 -13.0 H21.0 M6.0 -1.5 H17.0"/></g>
       </svg>
       <span class="txt">
         <span class="name">MADFORGE</span>

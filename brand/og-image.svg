@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#2b363d" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#ff9046" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#ff9046" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#14191c"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- знак -->
+  <g transform="translate(112,116) scale(0.72)">
+    <polygon points="0.00,-44.00 38.11,-22.00 38.11,22.00 0.00,44.00 -38.11,22.00 -38.11,-22.00" fill="none" stroke="#ff9046" stroke-width="4.6" stroke-linejoin="round"/>
+    <path d="M-21.0 13.0 V-13.0 L-10.0 -1.5 L1.0 -13.0 V13.0" fill="none" stroke="#ff9046" stroke-width="4.4"/><path d="M6.0 13.0 V-13.0 M6.0 -13.0 H21.0 M6.0 -1.5 H17.0" fill="none" stroke="#ff9046" stroke-width="4.4"/>
+  </g>
+  <text x="200" y="128" fill="#eff2ef" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="3.4">MADFORGE</text>
+  <text x="202" y="152" fill="#85959e" font-family="'DejaVu Sans Mono',Consolas,monospace" font-size="13" letter-spacing="5.4">ENGINEERING LAB</text>
+
+  <text x="88" y="322" fill="#eff2ef" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-2.4">От чертежа</text>
+  <text x="88" y="398" fill="#eff2ef" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-2.4">до рабочего</text>
+  <text x="88" y="474" fill="#ff9046" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="700" letter-spacing="-2.4">прототипа</text>
+
+  <rect x="88" y="524" width="76" height="4" fill="#ff9046"/>
+  <text x="180" y="536" fill="#bcc7cc" font-family="Arial, Helvetica, sans-serif" font-size="22">Механика · Пресс-формы · ЧПУ · Прототипы</text>
+
+  <!-- схема фланца справа -->
+  <g transform="translate(940,470)" opacity=".55">
+    <circle r="150" fill="none" stroke="#3d4a52" stroke-width="2"/>
+    <circle r="118" fill="none" stroke="#3d4a52" stroke-width="1.4"/>
+    <circle r="62" fill="none" stroke="#ff9046" stroke-width="2.4" opacity=".7"/>
+    <path d="M-190 0H190M0 -190V190" stroke="#3d4a52" stroke-width="1" stroke-dasharray="14 6 3 6"/>
+  </g>
+  <rect x="0" y="623" width="1200" height="7" fill="#ff9046" opacity=".85"/>
+</svg>
