@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520">
+<rect width="900" height="520" fill="#14191c"/>
+<text x="24" y="32" fill="#ff9046" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">A — ШЕСТИГРАННИК + MF</text>
+<g transform="translate(72,94) scale(1.15)"><g transform="translate(32,32)">
+<polygon points="0.00,-30.00 25.98,-15.00 25.98,15.00 0.00,30.00 -25.98,15.00 -25.98,-15.00" fill="none" stroke="#ff9046" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="0" y="1.5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700"
+      fill="#ff9046" text-anchor="middle" dominant-baseline="middle" letter-spacing="-1.2">MF</text>
+</g></g>
+<g transform="translate(162,94) scale(0.5)"><g transform="translate(32,32)">
+<polygon points="0.00,-30.00 25.98,-15.00 25.98,15.00 0.00,30.00 -25.98,15.00 -25.98,-15.00" fill="none" stroke="#ff9046" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="0" y="1.5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700"
+      fill="#ff9046" text-anchor="middle" dominant-baseline="middle" letter-spacing="-1.2">MF</text>
+</g></g>
+<g transform="translate(204,94) scale(0.25)"><g transform="translate(32,32)">
+<polygon points="0.00,-30.00 25.98,-15.00 25.98,15.00 0.00,30.00 -25.98,15.00 -25.98,-15.00" fill="none" stroke="#ff9046" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="0" y="1.5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700"
+      fill="#ff9046" text-anchor="middle" dominant-baseline="middle" letter-spacing="-1.2">MF</text>
+</g></g>
+<text x="162" y="126" fill="#5f7079" font-family="ui-monospace,monospace" font-size="7.5" text-anchor="middle">32</text>
+<text x="204" y="126" fill="#5f7079" font-family="ui-monospace,monospace" font-size="7.5" text-anchor="middle">16</text>
+<rect x="240" y="46" width="336" height="96" fill="#1a2227" stroke="#333d43"/>
+<g transform="translate(284,94) scale(0.84)"><g transform="translate(32,32)">
+<polygon points="0.00,-30.00 25.98,-15.00 25.98,15.00 0.00,30.00 -25.98,15.00 -25.98,-15.00" fill="none" stroke="#ff9046" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="0" y="1.5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700"
+      fill="#ff9046" text-anchor="middle" dominant-baseline="middle" letter-spacing="-1.2">MF</text>
+</g></g>
+<text x="330" y="88" fill="#eff2ef" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="2.4">MADFORGE</text>
+<text x="331" y="106" fill="#85959e" font-family="ui-monospace,monospace" font-size="8.5" letter-spacing="3.2">ENGINEERING LAB</text>
+<rect x="592" y="46" width="128" height="96" fill="#f0f2ef"/>
+<g transform="translate(656,94) scale(0.84)"><g transform="translate(32,32)">
+<polygon points="0.00,-30.00 25.98,-15.00 25.98,15.00 0.00,30.00 -25.98,15.00 -25.98,-15.00" fill="none" stroke="#14191c" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="0" y="1.5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700"
+      fill="#14191c" text-anchor="middle" dominant-baseline="middle" letter-spacing="-1.2">MF</text>
+</g></g>
+<rect x="736" y="46" width="128" height="96" fill="#ff9046"/>
+<g transform="translate(800,94) scale(0.84)"><g transform="translate(32,32)">
+<polygon points="0.00,-30.00 25.98,-15.00 25.98,15.00 0.00,30.00 -25.98,15.00 -25.98,-15.00" fill="none" stroke="#14191c" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="0" y="1.5" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="20" font-weight="700"
+      fill="#14191c" text-anchor="middle" dominant-baseline="middle" letter-spacing="-1.2">MF</text>
+</g></g>
+<text x="24" y="200" fill="#ff9046" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">B — НАКОВАЛЬНЯ</text>
+<g transform="translate(72,262) scale(1.15)"><g transform="translate(5,7)">
+  <path fill="#ff9046" d="M14 12 H52 V19 H41 L37 24 V29 H46 V36 H22 V29 H31 L27 24 V19 H14 C8 19 4.5 17.6 3 16 C5.5 13.2 9.5 12 14 12 Z"/>
+</g></g>
+<g transform="translate(162,262) scale(0.5)"><g transform="translate(5,7)">
+  <path fill="#ff9046" d="M14 12 H52 V19 H41 L37 24 V29 H46 V36 H22 V29 H31 L27 24 V19 H14 C8 19 4.5 17.6 3 16 C5.5 13.2 9.5 12 14 12 Z"/>
+</g></g>
+<g transform="translate(204,262) scale(0.25)"><g transform="translate(5,7)">
+  <path fill="#ff9046" d="M14 12 H52 V19 H41 L37 24 V29 H46 V36 H22 V29 H31 L27 24 V19 H14 C8 19 4.5 17.6 3 16 C5.5 13.2 9.5 12 14 12 Z"/>
+</g></g>
+<text x="162" y="294" fill="#5f7079" font-family="ui-monospace,monospace" font-size="7.5" text-anchor="middle">32</text>
+<text x="204" y="294" fill="#5f7079" font-family="ui-monospace,monospace" font-size="7.5" text-anchor="middle">16</text>
+<rect x="240" y="214" width="336" height="96" fill="#1a2227" stroke="#333d43"/>
+<g transform="translate(284,262) scale(0.84)"><g transform="translate(5,7)">
+  <path fill="#ff9046" d="M14 12 H52 V19 H41 L37 24 V29 H46 V36 H22 V29 H31 L27 24 V19 H14 C8 19 4.5 17.6 3 16 C5.5 13.2 9.5 12 14 12 Z"/>
+</g></g>
+<text x="330" y="256" fill="#eff2ef" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="2.4">MADFORGE</text>
+<text x="331" y="274" fill="#85959e" font-family="ui-monospace,monospace" font-size="8.5" letter-spacing="3.2">ENGINEERING LAB</text>
+<rect x="592" y="214" width="128" height="96" fill="#f0f2ef"/>
+<g transform="translate(656,262) scale(0.84)"><g transform="translate(5,7)">
+  <path fill="#14191c" d="M14 12 H52 V19 H41 L37 24 V29 H46 V36 H22 V29 H31 L27 24 V19 H14 C8 19 4.5 17.6 3 16 C5.5 13.2 9.5 12 14 12 Z"/>
+</g></g>
+<rect x="736" y="214" width="128" height="96" fill="#ff9046"/>
+<g transform="translate(800,262) scale(0.84)"><g transform="translate(5,7)">
+  <path fill="#14191c" d="M14 12 H52 V19 H41 L37 24 V29 H46 V36 H22 V29 H31 L27 24 V19 H14 C8 19 4.5 17.6 3 16 C5.5 13.2 9.5 12 14 12 Z"/>
+</g></g>
+<text x="24" y="368" fill="#ff9046" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">C — ОТТИСК ШТАМПА</text>
+<g transform="translate(72,430) scale(1.15)"><g transform="translate(32,32)">
+  <rect x="-21" y="-21" width="42" height="42" fill="none" stroke="#ff9046" stroke-width="3"/>
+  <path d="M-21 -21 l6 6 M21 -21 l-6 6 M-21 21 l6 -6 M21 21 l-6 -6" stroke="#14191c" stroke-width="4.5"/>
+  <text x="0" y="1" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700"
+        fill="#ff9046" text-anchor="middle" dominant-baseline="middle">MF</text>
+</g></g>
+<g transform="translate(162,430) scale(0.5)"><g transform="translate(32,32)">
+  <rect x="-21" y="-21" width="42" height="42" fill="none" stroke="#ff9046" stroke-width="3"/>
+  <path d="M-21 -21 l6 6 M21 -21 l-6 6 M-21 21 l6 -6 M21 21 l-6 -6" stroke="#14191c" stroke-width="4.5"/>
+  <text x="0" y="1" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700"
+        fill="#ff9046" text-anchor="middle" dominant-baseline="middle">MF</text>
+</g></g>
+<g transform="translate(204,430) scale(0.25)"><g transform="translate(32,32)">
+  <rect x="-21" y="-21" width="42" height="42" fill="none" stroke="#ff9046" stroke-width="3"/>
+  <path d="M-21 -21 l6 6 M21 -21 l-6 6 M-21 21 l6 -6 M21 21 l-6 -6" stroke="#14191c" stroke-width="4.5"/>
+  <text x="0" y="1" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700"
+        fill="#ff9046" text-anchor="middle" dominant-baseline="middle">MF</text>
+</g></g>
+<text x="162" y="462" fill="#5f7079" font-family="ui-monospace,monospace" font-size="7.5" text-anchor="middle">32</text>
+<text x="204" y="462" fill="#5f7079" font-family="ui-monospace,monospace" font-size="7.5" text-anchor="middle">16</text>
+<rect x="240" y="382" width="336" height="96" fill="#1a2227" stroke="#333d43"/>
+<g transform="translate(284,430) scale(0.84)"><g transform="translate(32,32)">
+  <rect x="-21" y="-21" width="42" height="42" fill="none" stroke="#ff9046" stroke-width="3"/>
+  <path d="M-21 -21 l6 6 M21 -21 l-6 6 M-21 21 l6 -6 M21 21 l-6 -6" stroke="#14191c" stroke-width="4.5"/>
+  <text x="0" y="1" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700"
+        fill="#ff9046" text-anchor="middle" dominant-baseline="middle">MF</text>
+</g></g>
+<text x="330" y="424" fill="#eff2ef" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="2.4">MADFORGE</text>
+<text x="331" y="442" fill="#85959e" font-family="ui-monospace,monospace" font-size="8.5" letter-spacing="3.2">ENGINEERING LAB</text>
+<rect x="592" y="382" width="128" height="96" fill="#f0f2ef"/>
+<g transform="translate(656,430) scale(0.84)"><g transform="translate(32,32)">
+  <rect x="-21" y="-21" width="42" height="42" fill="none" stroke="#14191c" stroke-width="3"/>
+  <path d="M-21 -21 l6 6 M21 -21 l-6 6 M-21 21 l6 -6 M21 21 l-6 -6" stroke="#14191c" stroke-width="4.5"/>
+  <text x="0" y="1" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700"
+        fill="#14191c" text-anchor="middle" dominant-baseline="middle">MF</text>
+</g></g>
+<rect x="736" y="382" width="128" height="96" fill="#ff9046"/>
+<g transform="translate(800,430) scale(0.84)"><g transform="translate(32,32)">
+  <rect x="-21" y="-21" width="42" height="42" fill="none" stroke="#14191c" stroke-width="3"/>
+  <path d="M-21 -21 l6 6 M21 -21 l-6 6 M-21 21 l6 -6 M21 21 l-6 -6" stroke="#ff9046" stroke-width="4.5"/>
+  <text x="0" y="1" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700"
+        fill="#14191c" text-anchor="middle" dominant-baseline="middle">MF</text>
+</g></g>
+</svg>
