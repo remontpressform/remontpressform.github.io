@@ -134,7 +134,7 @@ nav.main a.cta{
 }
 nav.main a.cta:hover{background:var(--accent-2); color:#14191c}
 
-@media (max-width:960px){
+@media (max-width:1000px){
   nav.main{display:none}
 }
 
@@ -433,6 +433,46 @@ footer.site{
   font:400 11.5px/1.5 var(--mono); letter-spacing:.04em; color:var(--ink-3);
 }
 
+/* ── Просмотрщик УП (G-код) ── */
+.viewer-poster.gcode-poster{
+  background-image:
+    linear-gradient(rgba(52,64,71,.38) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52,64,71,.38) 1px, transparent 1px);
+  background-size:32px 32px, 32px 32px;
+  background-position:center;
+  flex-direction:column; gap:16px; padding:0 20px;
+}
+.gcode-hint{
+  position:relative; z-index:1; margin:0; max-width:56ch; text-align:center;
+  font:400 13px/1.55 var(--mono); letter-spacing:.02em; color:var(--ink-2);
+}
+[data-gcode-stage]{position:absolute; inset:0}
+[data-gcode-stage] canvas{display:block; width:100% !important; height:100% !important; touch-action:none}
+
+.gcode-stats{
+  display:flex; flex-wrap:wrap; gap:0; border-top:1px solid var(--line-soft);
+  background:rgba(20,25,28,.55);
+}
+.gcode-stat{
+  flex:1 1 120px; padding:12px 16px; display:flex; flex-direction:column; gap:4px;
+  border-right:1px solid var(--line-soft);
+}
+.gcode-stat:last-child{border-right:none}
+.gcode-stat span{
+  font:500 10px/1.3 var(--mono); letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3);
+}
+.gcode-stat b{font:600 14px/1.3 var(--font); color:var(--ink); letter-spacing:.01em}
+.gcode-stat b.accent{color:var(--accent)}
+
+.viewer-tools .grp.gcode-run{display:flex; align-items:center; gap:10px; flex:1 1 320px; min-width:260px}
+.gcode-slider{
+  flex:1; min-width:110px; accent-color:var(--accent); height:4px; cursor:pointer;
+}
+.gcode-time{
+  font:500 12px/1 var(--mono); letter-spacing:.04em; color:var(--ink-2);
+  min-width:48px; text-align:right; font-variant-numeric:tabular-nums;
+}
+
 /* ── Чертёж: галерея листов ── */
 .sheets{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px}
 @media (max-width:900px){ .sheets{grid-template-columns:1fr} }
@@ -471,6 +511,7 @@ html.js .reveal.is-in{opacity:1; transform:none}
       <a href="#case">Кейс</a>
       <a href="#pressform">Пресс-форма</a>
       <a href="#machines">Станки</a>
+      <a href="#gcode">УП</a>
       <a href="#projects">Разработки</a>
       <a href="#workshop">Мастерская</a>
       <a href="#contact" class="cta">Связаться&nbsp;↗</a>
@@ -1231,10 +1272,144 @@ html.js .reveal.is-in{opacity:1; transform:none}
       </div>
     </section>
 
+    <!-- ══════════ КЕЙС: УПРАВЛЯЮЩИЕ ПРОГРАММЫ ══════════ -->
+    <section id="gcode" class="case" aria-labelledby="gc-title">
+      <div class="reveal">
+        <p class="label"><span class="idx">07 /</span> Кейс · Программирование ЧПУ</p>
+        <h2 id="gc-title">Управляющие программы —<br>с визуализацией траектории</h2>
+      </div>
+
+      <div class="case-head reveal" style="margin-top:26px">
+        <div>
+          <p>Пишу программы для стоек ЧПУ и проверяю их траекторию до станка:
+          быстрые хода, рабочие проходы, дуги, подачи и расчётное время.
+          Ниже — просмотрщик, который разбирает ISO G-код прямо в браузере.</p>
+
+          <div class="steps" style="margin-top:26px">
+            <div class="step">
+              <span class="k">Задача</span>
+              <p>Показать подход к программированию ЧПУ: от текста программы
+              до читаемой траектории — с длиной реза и оценкой времени по подаче.</p>
+            </div>
+            <div class="step">
+              <span class="k">Ограничения</span>
+              <p>Всё работает офлайн, без CAM-систем и внешних сервисов:
+              разбор G-кода идёт локально на Three.js, который уже лежит на сайте.</p>
+            </div>
+            <div class="step">
+              <span class="k">Личный вклад</span>
+              <p>Парсер ISO G-кода (G0/G1, G2/G3 с I/J/K и R, плоскости G17–G19,
+              дюймы/мм, G90/G91, G95), просмотрщик траектории и расчёт длины
+              реза и времени по подаче.</p>
+            </div>
+            <div class="step">
+              <span class="k">Результат</span>
+              <p>Просмотрщик с анимацией прохода и перемоткой. Сейчас в нём —
+              демонстрационные программы; сюда же ставятся реальные УП.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <dl class="case-facts">
+            <div class="fact"><dt>Показываются</dt><dd>3 демо-программы</dd></div>
+            <div class="fact"><dt>Фрезеровка</dt><dd>контур + карман · фреза D8</dd></div>
+            <div class="fact"><dt>Точение</dt><dd>вал D42→D20 · X диаметром</dd></div>
+            <div class="fact"><dt>Сверление</dt><dd>6 отв. D6,8 · окружность R30</dd></div>
+            <div class="fact"><dt>Разбор</dt><dd>G0/G1/G2/G3 · G17–G19 · G20/G21 · G90/G91</dd></div>
+            <div class="fact"><dt>Расчёт</dt><dd>длина реза · время по подаче F</dd></div>
+            <div class="fact"><dt>Статус</dt><dd>демо · структура под реальные УП</dd></div>
+          </dl>
+          <div class="case-result">
+            <b>Итог</b>
+            <p>Траектория видна до станка: быстрые хода, рабочие проходы и дуги
+            с расчётом времени. Реальные программы добавлю в этот же блок.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Просмотрщик УП ── -->
+      <div class="viewer-card reveal" data-gcode-card
+           data-gcode-src="gcode/milling-panel.nc"
+           data-gcode-aria="Траектория фрезеровки панели: контур и карман">
+        <div class="viewer-tabs" role="tablist" aria-label="Программы ЧПУ">
+          <button type="button" role="tab" class="is-active" aria-selected="true"
+                  data-gcode-model="gcode/milling-panel.nc"
+                  data-hint="Фрезеровка панели 120 × 80: обход контура и карман 64 × 40 растром, дуги скруглений R4."
+                  data-gcode-aria="Траектория фрезеровки панели: контур и карман">Фрезеровка</button>
+          <button type="button" role="tab" aria-selected="false"
+                  data-gcode-model="gcode/turn-shaft.nc" data-x-mode="dia" data-axis="lathe"
+                  data-hint="Точение вала: черновой и чистовой проходы D42 → D20 с радиусным переходом R2. X задан диаметром."
+                  data-gcode-aria="Траектория точения вала: продольные проходы">Точение</button>
+          <button type="button" role="tab" aria-selected="false"
+                  data-gcode-model="gcode/drill-circle.nc"
+                  data-hint="Сверление: 6 отверстий D6,8 по окружности R30, подача 120 мм/мин."
+                  data-gcode-aria="Траектория сверления: 6 отверстий по окружности">Сверление</button>
+        </div>
+
+        <div class="viewer-stage">
+          <div class="viewer-poster gcode-poster">
+            <p class="gcode-hint" data-gcode-hint>Фрезеровка панели 120 × 80: обход контура и карман 64 × 40 растром, дуги скруглений R4.</p>
+            <button type="button" class="viewer-start" data-gcode-start>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 18h5v-6h5v6h8V6" stroke-linejoin="round"/>
+                <circle cx="3" cy="18" r="1.6" fill="currentColor" stroke="none"/>
+                <circle cx="21" cy="6" r="1.6" fill="currentColor" stroke="none"/>
+              </svg>
+              Показать траекторию
+            </button>
+          </div>
+
+          <div data-gcode-stage hidden>
+            <div class="viewer-status" data-gcode-status hidden></div>
+          </div>
+        </div>
+
+        <div class="gcode-stats" data-gcode-tools hidden>
+          <div class="gcode-stat"><span>Рабочий ход</span><b class="accent" data-gcode-stat="cut">—</b></div>
+          <div class="gcode-stat"><span>Быстрые хода</span><b data-gcode-stat="rapid">—</b></div>
+          <div class="gcode-stat"><span>Время по подаче</span><b data-gcode-stat="time">—</b></div>
+          <div class="gcode-stat"><span>Участков</span><b data-gcode-stat="segs">—</b></div>
+          <div class="gcode-stat"><span>Дуг</span><b data-gcode-stat="arcs">—</b></div>
+        </div>
+
+        <div class="viewer-tools" data-gcode-tools hidden>
+          <div class="grp gcode-run">
+            <button type="button" class="vbtn" data-gcode-play>Пуск</button>
+            <button type="button" class="vbtn" data-gcode-reset>Сброс</button>
+            <input type="range" class="gcode-slider" data-gcode-slider min="0" max="1000" value="0"
+                   step="1" aria-label="Перемотка траектории">
+            <span class="gcode-time" data-gcode-time>00:00</span>
+          </div>
+          <div class="grp" role="group" aria-label="Скорость анимации">
+            <button type="button" class="vbtn is-active" data-gcode-speed="1">1×</button>
+            <button type="button" class="vbtn" data-gcode-speed="2">2×</button>
+            <button type="button" class="vbtn" data-gcode-speed="4">4×</button>
+          </div>
+          <div class="grp">
+            <button type="button" class="vbtn is-active" data-gcode-rapid>Быстрые хода</button>
+          </div>
+          <div class="grp">
+            <button type="button" class="vbtn" data-gcode-view="iso">Изометрия</button>
+            <button type="button" class="vbtn" data-gcode-view="top">Сверху</button>
+            <button type="button" class="vbtn" data-gcode-view="front">Спереди</button>
+            <button type="button" class="vbtn" data-gcode-view="side">Сбоку</button>
+          </div>
+        </div>
+
+        <div class="viewer-caption">
+          Разбор ISO G-кода в браузере, локальный Three.js · программы загружаются только по нажатию ·
+          <a href="gcode/milling-panel.nc" download style="color:var(--accent)">фрезеровка .nc</a> ·
+          <a href="gcode/turn-shaft.nc" download style="color:var(--accent)">точение .nc</a> ·
+          <a href="gcode/drill-circle.nc" download style="color:var(--accent)">сверление .nc</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ══════════ РАЗРАБОТКИ ══════════ -->
     <section id="projects" aria-labelledby="projects-title">
       <div class="reveal">
-        <p class="label"><span class="idx">07 /</span> Разработки</p>
+        <p class="label"><span class="idx">08 /</span> Разработки</p>
         <h2 id="projects-title">Инженерные разработки</h2>
         <p>Выпущенные изделия, проектные работы и направления, которые находятся
         в исследовании — разделены намеренно.</p>
@@ -1318,7 +1493,7 @@ html.js .reveal.is-in{opacity:1; transform:none}
     <!-- ══════════ МАСТЕРСКАЯ ══════════ -->
     <section id="workshop" aria-labelledby="workshop-title">
       <div class="reveal">
-        <p class="label"><span class="idx">08 /</span> Ресурсы</p>
+        <p class="label"><span class="idx">09 /</span> Ресурсы</p>
         <h2 id="workshop-title">Собственная мастерская</h2>
         <p>Возможность изготовить и проверить опытный образец, не передавая
         конструкцию на сторону — от черновой обработки до готовой детали.</p>
@@ -1386,7 +1561,7 @@ html.js .reveal.is-in{opacity:1; transform:none}
     <section aria-labelledby="story-title">
       <div class="story reveal">
         <div>
-          <p class="label"><span class="idx">09 /</span> Название</p>
+          <p class="label"><span class="idx">10 /</span> Название</p>
           <h2 id="story-title">Почему<br>«Безумный кузнец»?</h2>
         </div>
         <blockquote>
@@ -1506,9 +1681,10 @@ html.js .reveal.is-in{opacity:1; transform:none}
   "url": "https://remontpressform.github.io/",
   "description": "Проектирование механизмов, пресс-форм и нестандартного оборудования, программы для ЧПУ, опытное изготовление.",
   "areaServed": "RU",
-  "knowsAbout": ["Машиностроение", "Пресс-формы", "КОМПАС-3D", "SolidCAM", "PowerMill", "ЧПУ"]
+  "knowsAbout": ["Машиностроение", "Пресс-формы", "КОМПАС-3D", "SolidCAM", "PowerMill", "ЧПУ", "G-код", "Управляющие программы"]
 }
 </script>
 <script type="module" src="viewer.js"></script>
+<script type="module" src="gcode.js"></script>
 </body>
 </html>
